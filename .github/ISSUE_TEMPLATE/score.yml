@@ -1,0 +1,81 @@
+name: 交一条成绩
+description: 把「记忆库评测器」跑出来的分数交上来（只收前 500 名）
+title: "[成绩] "
+labels: ["score"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        页面右下角「上传这次成绩」会直接带好这些内容，不用手填。
+        自己填也可以：数字照页面抄，**别改字段名**。
+
+  - type: input
+    id: lib
+    attributes:
+      label: 库名
+      description: 榜上显示的名字，24 字以内
+      placeholder: 老王的小库
+    validations:
+      required: true
+
+  - type: input
+    id: at1
+    attributes:
+      label: 分数（@1，百分比数字）
+      description: 页面上那个大字，例如 56.5
+      placeholder: "56.5"
+    validations:
+      required: true
+
+  - type: input
+    id: hit
+    attributes:
+      label: 第一名命中几道
+      description: 页面会写「35 / 62 道第一名命中」
+      placeholder: "35"
+    validations:
+      required: true
+
+  - type: input
+    id: n
+    attributes:
+      label: 题数
+      description: 12 / 62 / 74
+      placeholder: "62"
+    validations:
+      required: true
+
+  - type: input
+    id: at3
+    attributes:
+      label: 前三条（@3，百分比数字）
+      description: 页面上「前三条 87.1%」
+      placeholder: "87.1"
+    validations:
+      required: true
+
+  - type: input
+    id: fp
+    attributes:
+      label: 题库指纹
+      description: 页面底部那串 16 位字母数字（例如 80a16ddce7aa4b3a）
+      placeholder: "80a16ddce7aa4b3a"
+    validations:
+      required: false
+
+  - type: input
+    id: libcfg
+    attributes:
+      label: 库的配置
+      description: 可选。使用哪个向量模型、什么后端
+      placeholder: 向量 bge-small-zh / 后端 sqlite-vec
+    validations:
+      required: false
+
+  - type: textarea
+    id: note
+    attributes:
+      label: 想说一句话
+      description: 可选。哪里觉得不合理、哪道题看不懂
+    validations:
+      required: false
